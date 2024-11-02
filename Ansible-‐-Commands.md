@@ -25,5 +25,4 @@ collections_paths = /path/to/custom/collections
 ```
 $> ansible-galaxy collection install something.gz
 
-https://galaxy.ansible.com/ui/repo/published/ibm/power_aix/
 ```
