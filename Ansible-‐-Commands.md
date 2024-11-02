@@ -18,7 +18,7 @@ $> ansible-doc  user
 $> cd $ANSIBLE_HOME
 $> vi ansible.cfg
 [defaults]
-collections_paths = /path/to/custom/collections
+collections_paths = $PWD/collections
 ```
 
 ## install collection using tar file
