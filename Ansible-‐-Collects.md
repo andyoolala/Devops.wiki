@@ -5,3 +5,6 @@ https://solutionamardba.medium.com/ansible-playbook-to-check-disk-space-for-wind
 https://www.gss.com.tw/blog/ansible-5
 
 https://ansible.leops.cn/certification/ex407-example/
+
+
+https://galaxy.ansible.com/ui/repo/published/ibm/power_aix/
