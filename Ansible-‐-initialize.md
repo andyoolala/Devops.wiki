@@ -28,6 +28,7 @@ $> tree playbooks -L 4
 playbooks
 ├── ansible.cfg
 ├── #put playbook.yaml files here
+├── collections
 ├── filter_plugins
 ├── inventories
 │   ├── production
