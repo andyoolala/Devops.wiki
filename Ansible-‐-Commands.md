@@ -13,7 +13,7 @@ $> ansible-doc  user
 
 ## `ansible-galaxy`  
 
-## initial 
+## configure default collections path
 ```
 $> cd $ANSIBLE_HOME
 $> vi ansible.cfg
