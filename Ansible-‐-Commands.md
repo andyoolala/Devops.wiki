@@ -28,13 +28,13 @@ $> ansible-galaxy collection install something.gz
 
 ```
 
-## `Ansible-Vault`
+## `ansible-vault`
 
-### create a secrets.yml
+### create a secrets.yml file
 ```
 $> cd $ANSIBLE_HOME
-$> secrets.yml
-# put your secret variables here
+$> vi secrets.yml
+-- put your secret variables here
 become_password : "XXXXXXXXXX"
 ssh_password : "XXXXXXXXXXX"
 ```
@@ -55,7 +55,7 @@ New Vault password:
 
 ```
 $> ansible-playbook playbook.yml --ask-vault-pass 
-# or
+-- or
 $> ansible-playbook playbook.yml --vault-password-file ~/password.txt
 
 ```
