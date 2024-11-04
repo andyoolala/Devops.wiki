@@ -1,4 +1,5 @@
 ## `ansible` : ansible Ad-hoc  
+
 ### get facts
 
 ```
@@ -13,7 +14,7 @@ $> ansible-doc  user
 
 ## `ansible-galaxy`  
 
-## configure default collections path
+### configure default collections path
 ```
 $> cd $ANSIBLE_HOME
 $> vi ansible.cfg
@@ -21,8 +22,40 @@ $> vi ansible.cfg
 collections_paths = $ANSIBLE_HOME/collections
 ```
 
-## install collection using tar file
+### install collection using tar file
 ```
 $> ansible-galaxy collection install something.gz
+
+```
+
+## `Ansible-Vault`
+
+### create a secrets.yml
+```
+$> cd $ANSIBLE_HOME
+$> secrets.yml
+# put your secret variables here
+become_password : "XXXXXXXXXX"
+ssh_password : "XXXXXXXXXXX"
+```
+### encrypt the file using ansible-vault
+
+```
+$> ansible-vault encrypt secrets.yml
+New Vault password:
+```
+
+### define vars_file in playbooks
+```
+  vars_files:
+      - secrets.yml
+```
+
+### execute playbook through vault-pass
+
+```
+$> ansible-playbook playbook.yml --ask-vault-pass 
+# or
+$> ansible-playbook playbook.yml --vault-password-file ~/password.txt
 
 ```
