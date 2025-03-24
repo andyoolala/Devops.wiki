@@ -1,18 +1,16 @@
-# Upgrade vSphere ESXi
-
-## 1. Verify Current Version
+### 1. Verify Current Version
 ![checkver](https://www.nakivo.com/blog/wp-content/uploads/2020/07/Checking-the-current-ESXi-version-before-upgrade-1024x365.png)
 
-## 2. Put bundle file to local datastore
+### 2. Put bundle file to local datastore
 
-## 3. Enable SSH
+### 3. Enable SSH
 ![enssh](https://vmiss.net/wp-content/uploads/2022/06/start-ssh-esxi-vsphere-host-client-1536x977.jpg)
 
-## 4. Shutdown Guest VMs
+### 4. Shutdown Guest VMs
 
-## 5. Enter maintenance mode
+### 5. Enter maintenance mode
 
-## 6. Manipulate Upgrade
+### 6. Manipulate Upgrade
 
 1. login with ssh
 2. check bundle file info
@@ -40,7 +38,7 @@ Update Result
 
 
 
-## 7. Trouble Shooting
+### 7. Trouble Shooting
 ```bash
 $ esxcli software profile update -d /vmfs/volumes/TPEITPVM51-LOCAL/VMware-ESXi-7.0.3-20036589-HPE-703.0.0.10.9.1.5-Jul2022-depot.zip -p HPE-Custom-AddOn_703.0.0.10.9.1-5
  [DependencyError]
