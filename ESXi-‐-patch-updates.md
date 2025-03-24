@@ -33,11 +33,6 @@ Update Result
 
 5. Verify Version
 
-![result](images/esxiupgrade5.png)
-
-
-
-
 ### 7. Trouble Shooting
 ```bash
 $ esxcli software profile update -d /vmfs/volumes/TPEITPVM51-LOCAL/VMware-ESXi-7.0.3-20036589-HPE-703.0.0.10.9.1.5-Jul2022-depot.zip -p HPE-Custom-AddOn_703.0.0.10.9.1-5
