@@ -15,14 +15,14 @@
 1. login with ssh
 2. check bundle file info
 ```bash
-$ esxcli software sources profile list -d /vmfs/volumes/TPEITPVM51-LOCAL/VMware-ESXi-7.0.3-20036589-HPE-703.0.0.10.9.1.5-Jul2022-depot.zip
+$ esxcli software sources profile list -d /vmfs/volumes/datastore/VMware-ESXi-7.0.3-20036589-HPE-703.0.0.10.9.1.5-Jul2022-depot.zip
 Name                               Vendor                      Acceptance Level  Creation Time        Modification Time
 ---------------------------------  --------------------------  ----------------  -------------------  -------------------
 HPE-Custom-AddOn_703.0.0.10.9.1-5  Hewlett Packard Enterprise  PartnerSupported  2022-07-08T00:59:39  2022-07-08T00:59:39
 ```
 3. execute upgrade command
 ```bash
-$ esxcli software profile update -d /vmfs/volumes/TPEITPVM51-LOCAL/VMware-ESXi-7.0.3-20036589-HPE-03.0.0.10.9.1.5-Jul2022-depot.zip -p HPE-Custom-AddOn_703.0.0.10.9.1-5
+$ esxcli software profile update -d /vmfs/volumes/datastore/VMware-ESXi-7.0.3-20036589-HPE-03.0.0.10.9.1.5-Jul2022-depot.zip -p HPE-Custom-AddOn_703.0.0.10.9.1-5
 Update Result
    Message: The update completed successfully, but the system needs to be rebooted for the changes to be effective.
    Reboot Required: true
@@ -35,7 +35,7 @@ Update Result
 
 ### 7. Trouble Shooting
 ```bash
-$ esxcli software profile update -d /vmfs/volumes/TPEITPVM51-LOCAL/VMware-ESXi-7.0.3-20036589-HPE-703.0.0.10.9.1.5-Jul2022-depot.zip -p HPE-Custom-AddOn_703.0.0.10.9.1-5
+$ esxcli software profile update -d /vmfs/volumes/datastore/VMware-ESXi-7.0.3-20036589-HPE-703.0.0.10.9.1.5-Jul2022-depot.zip -p HPE-Custom-AddOn_703.0.0.10.9.1-5
  [DependencyError]
  VIB HPE_bootbank_ssacli_4.15.6.0-6.7.0.7535516 requires esx-version << 7.0.0, but the requirement cannot be satisfied within the ImageProfile.
  Please refer to the log file for more details.
