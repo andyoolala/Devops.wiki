@@ -1,20 +1,16 @@
 # Upgrade vSphere ESXi
 
 ## 1. Verify Current Version
-![checkver](images/esxiupgrade1.png)
+![checkver](https://www.nakivo.com/blog/wp-content/uploads/2020/07/Checking-the-current-ESXi-version-before-upgrade-1024x365.png)
 
 ## 2. Put bundle file to local datastore
-![uploadfile](images/esxiupgrade2.png)
-
 
 ## 3. Enable SSH
-![enssh](images/esxiupgrade3.png)
+![enssh](https://vmiss.net/wp-content/uploads/2022/06/start-ssh-esxi-vsphere-host-client-1536x977.jpg)
 
 ## 4. Shutdown Guest VMs
 
-
-## 5. Enable maintenance mode
-![enmainmode](images/esxiupgrade4.png)
+## 5. Enter maintenance mode
 
 ## 6. Manipulate Upgrade
 
