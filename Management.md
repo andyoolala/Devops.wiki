@@ -25,13 +25,16 @@
 | 🟢 低 | `lsvg`                  | AIX       | 查看VG           | 查詢      |  否     |
 | 🟢 低 | `errpt`                 | AIX       | 查看錯誤日誌         | 查詢      |  否     |
 
-`cp`  / `move`  / `scp` / `rsync`  {source}   {target}
+### Linux / AIX 常用指令風險分類
+
+* `cp`  / `move`  / `scp` / `rsync`  {source}   {target} 
+
 | 風險等級 | 動作                           | 說明 |
 | ---- | --------------------------------- | --------- |
 | 🔴 高 | 以 root 或sudo 執行              | 特權行為   |
-| 🔴 高 | 任何指令 + target = 重要目錄      | 覆蓋既有重要檔案         |
+| 🔴 高 | 任何指令 + target = 重要目錄      | 可能覆蓋既有重要檔案         |
 | 🟡 中 |  `move` + source = 空目錄 / 單一檔案 | 原始檔案變更         |
-| 🟡 中 | `cp -r` + target = 既有目錄        | 覆蓋既有檔案        |
+| 🟡 中 | `cp -r` / `rsync -avp` + target = 既有目錄        | 覆蓋既有檔案        |
 | 🟢 低 | `cp` + target = 檔案 / 空目錄      | 備份         |
 
 重要目錄 (`/etc`, `/bin`, `/usr`) 
