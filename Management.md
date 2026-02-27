@@ -26,7 +26,7 @@
 | 🟢 低 | `errpt`                 | AIX       | 查看錯誤日誌         | 查詢      |  否     |
 
 
-### SQL 指令風險分類（DB2 + MSSQL）
+### SQL 指令風險分類
 
 | 風險等級 | 指令                        | 資料庫       | 用途說明   | 風險原因       | 需變更單 | 需雙人覆核 |
 | ---- | ------------------------- | --------- | ------ | ---------- | ---- | ----- |
@@ -41,7 +41,9 @@
 | 🟡 中 | `ALTER INDEX REBUILD`     | MSSQL     | 重建索引   | IO壓力       | 是    | 建議    |
 | 🟡 中 | `RUNSTATS`                | DB2       | 更新統計   | 查詢計畫改變     | 是    | 建議    |
 | 🟡 中 | `REORG TABLE`             | DB2       | 重整資料   | 鎖表風險       | 是    | 建議    |
+| 🟡 中 | `ALTER TABLE ADD COLUMN WITH DEFUALT`   | Oracle       | 加欄位定義預設值   | 鎖表風險       | 是    | 建議    |
 | 🟢 低 | `SELECT`                  | DB2/MSSQL | 查詢資料   | 不變更資料      | 否    | 否     |
+| 🟢 低 | `ALTER TABLE ADD COLUMN WITH DEFUALT`   | DB2      | 加欄位定義預設值   | 無鎖表風險       | 是    | 建議    |
 | 🟢 低 | `GET DB CFG`              | DB2       | 查看設定   | 查詢         | 否    | 否     |
 | 🟢 低 | `sp_who2`                 | MSSQL     | 查看連線   | 查詢         | 否    | 否     |
 
