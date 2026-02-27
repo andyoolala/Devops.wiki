@@ -30,14 +30,14 @@
 
 | 風險等級 | 指令                        | 資料庫       | 用途說明   | 風險原因       | 需變更單 | 需雙人覆核 |
 | ---- | ------------------------- | --------- | ------ | ---------- | ---- | ----- |
-| 🔴 高 | `DROP DATABASE`           | DB2/MSSQL | 刪除資料庫  | 不可逆        | 是    | 是     |
-| 🔴 高 | `DROP TABLE`              | DB2/MSSQL | 刪除資料表  | 資料遺失       | 是    | 是     |
+| 🔴 高 | `DROP DATABASE`           | ALL | 刪除資料庫  | 不可逆        | 是    | 是     |
+| 🔴 高 | `DROP TABLE`              | ALL | 刪除資料表  | 資料遺失       | 是    | 是     |
 | 🔴 高 | `TRUNCATE TABLE`          | MSSQL     | 清空資料   | 無法Rollback | 是    | 是     |
-| 🔴 高 | `DELETE` 無WHERE           | DB2/MSSQL | 刪除資料   | 大量資料遺失     | 是    | 是     |
-| 🔴 高 | `RESTORE DATABASE`        | DB2/MSSQL | 還原資料庫  | 覆蓋現有資料     | 是    | 是     |
+| 🔴 高 | `DELETE` 無WHERE           | ALL | 刪除資料   | 大量資料遺失     | 是    | 是     |
+| 🔴 高 | `RESTORE DATABASE`        | ALL | 還原資料庫  | 覆蓋現有資料     | 是    | 是     |
 | 🔴 高 | `db2stop force`           | DB2       | 強制停止DB | 中斷交易       | 是    | 是     |
-| 🔴 高 | `ALTER TABLE DROP COLUMN` | DB2/MSSQL | 移除欄位   | 結構破壞       | 是    | 是     |
-| 🟡 中 | `CREATE INDEX`            | DB2/MSSQL | 建立索引   | 效能影響       | 是    | 建議    |
+| 🔴 高 | `ALTER TABLE DROP COLUMN` | ALL | 移除欄位   | 結構破壞       | 是    | 是     |
+| 🟡 中 | `CREATE INDEX`            | ALL | 建立索引   | 效能影響       | 是    | 建議    |
 | 🟡 中 | `ALTER INDEX REBUILD`     | MSSQL     | 重建索引   | IO壓力       | 是    | 建議    |
 | 🟡 中 | `RUNSTATS`                | DB2       | 更新統計   | 查詢計畫改變     | 是    | 建議    |
 | 🟡 中 | `REORG TABLE`             | DB2       | 重整資料   | 鎖表風險       | 是    | 建議    |
