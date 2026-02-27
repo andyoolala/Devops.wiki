@@ -1,8 +1,8 @@
 ## DBA / SYSOPS 作業指令風險分級 Guideline
 
-### Linux / AIX 指令風險分類
+### Linux / AIX 常用指令風險分類
 | 風險等級 | 指令                      | 平台        | 用途說明           | 風險原因    |  需senior覆核 |
-| ---- | ----------------------- | --------- | -------------- | ------- | ---- | ----- |
+| ---- | ----------------------- | --------- | -------------- | ------- | ---- | 
 | 🔴 高 | `rm -rf`                | Linux/AIX | 刪除檔案或目錄        | 不可逆刪除   |  是     |
 | 🔴 高 | `mkfs`                  | Linux     | 建立檔案系統         | 清除磁碟資料  |  是     |
 | 🔴 高 | `fdisk` / `parted`      | Linux     | 磁碟分割           | 破壞分割區風險 | 是     |
@@ -10,14 +10,15 @@
 | 🔴 高 | `reducevg` / `exportvg` | AIX       | 移除Volume Group | 資料遺失風險  | 是     |
 | 🔴 高 | `lvremove` / `vgremove` | Linux     | 刪除LVM          | 不可逆     |  是     |
 | 🔴 高 | `shutdown` / `reboot`   | Linux/AIX | 重啟或關機          | 服務中斷    |  是     |
-| 🔴 高 | 修改 `/etc/fstab`         | Linux     | 設定開機掛載         | 可能無法開機  |  是     |
-| 🔴 高 | `bosboot`               | AIX       | 重建開機映像         | 可能無法開機  |  是     |
+| 🔴 高 | 修改 `/etc/*`         | Linux     | 設定系統組態         | 重要組態修改  |  是     |
 | 🔴 高 | `systemctl stop`        | Linux     | 停止核心服務         | 服務中斷    |  是     |
 | 🟡 中 | `mount` / `umount`      | Linux/AIX | 掛載或卸載檔案系統      | 影響應用    | 建議    |
 | 🟡 中 | `systemctl restart`     | Linux     | 重啟服務           | 短暫中斷    |  建議    |
-| 🟡 中 | `chfs`                  | AIX       | 調整檔案系統大小       | 設定錯誤風險  | 建議    |
+| 🟡 中 | `chfs`                  | AIX       | 調整檔案系統大小     | 設定錯誤風險  | 建議    |
 | 🟡 中 | `crontab -e`            | Linux/AIX | 修改排程           | 影響批次作業  |  建議    |
-| 🟡 中 | `kill -9`               | Linux/AIX | 強制終止程序         | 資料不一致風險 |  建議    |
+| 🟡 中 | `kill -9`               | Linux/AIX | 強制終止程序        | 資料不一致風險 |  建議    |
+| 🟢 低 | `systemctl status`      | Linux     | 查看服務           | 查詢用途    |  建議    |
+| 🟢 低 | `cat` / `head` / `more` | Linux     | 查看檔案內容       | 查詢用途    |  建議    |
 | 🟢 低 | `ls`                    | Linux/AIX | 查看目錄           | 查詢用途    |  否     |
 | 🟢 低 | `df -h`                 | Linux/AIX | 檢查容量           | 查詢用途    |  否     |
 | 🟢 低 | `ps -ef`                | Linux/AIX | 查看程序           | 查詢      |  否     |
