@@ -42,7 +42,10 @@
 | 🟡 中 | `RUNSTATS`                | DB2       | 更新統計   | 查詢計畫改變     | 是    | 建議    |
 | 🟡 中 | `REORG TABLE`             | DB2       | 重整資料   | 鎖表風險       | 是    | 建議    |
 | 🟡 中 | `ALTER TABLE ADD COLUMN WITH DEFUALT`   | Oracle       | 加欄位定義預設值   | 鎖表風險       | 是    | 建議    |
-| 🟢 低 | `SELECT`                  | DB2/MSSQL | 查詢資料   | 不變更資料      | 否    | 否     |
+| 🟡 中 | `CREATE TABLE`            | ALL       | 建立資料表   | 建立錯誤需重建的風險       | 是    | 建議    |
+| 🟡 中 | `REVOKE`                  | ALL       | 撤銷權限   | 權限失效       | 是    | 建議    |
+| 🟢 低 | `SELECT`                  | ALL  | 查詢資料   | 不變更資料      | 否    | 否     |
+| 🟢 低 | `GRANT`                   | ALL  | 授予權限   | 增加權限      | 否    | 否     |
 | 🟢 低 | `ALTER TABLE ADD COLUMN WITH DEFUALT`   | DB2      | 加欄位定義預設值   | 無鎖表風險       | 是    | 建議    |
 | 🟢 低 | `GET DB CFG`              | DB2       | 查看設定   | 查詢         | 否    | 否     |
 | 🟢 低 | `sp_who2`                 | MSSQL     | 查看連線   | 查詢         | 否    | 否     |
