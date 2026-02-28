@@ -27,7 +27,9 @@
 
 ### Linux / AIX 常用指令風險分類
 
-* `cp`  / `move`  / `scp` / `rsync`  {source}   {target} 
+```
+`cp`  / `move`  / `scp` / `rsync`  {source}    {target} 
+```
 
 | 風險等級 | 動作                           | 說明 |
 | ---- | --------------------------------- | --------- |
