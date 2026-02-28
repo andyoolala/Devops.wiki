@@ -8,19 +8,19 @@
 | 🔴 高 | `DROP TABLE`              | ALL | 刪除資料表  | 資料遺失       | 是    | 是     |
 | 🔴 高 | `TRUNCATE TABLE`          | MSSQL     | 清空資料   | 無法Rollback | 是    | 是     |
 | 🔴 高 | `DELETE` 無WHERE           | ALL | 刪除資料   | 大量資料遺失     | 是    | 是     |
+| 🔴 高 | `ALTER TABLE DROP COLUMN` | ALL | 移除欄位   | 結構破壞       | 是    | 是     |
 | 🔴 高 | `RESTORE DATABASE`        | ALL | 還原資料庫  | 覆蓋現有資料     | 是    | 是     |
 | 🔴 高 | `db2stop force`           | DB2       | 強制停止DB | 中斷交易       | 是    | 是     |
-| 🔴 高 | `ALTER TABLE DROP COLUMN` | ALL | 移除欄位   | 結構破壞       | 是    | 是     |
 | 🔴 高 | `IMPORT`                  | ALL       | 匯入資料   | 覆蓋現有資料       | 是    | 是    |
 | 🟡 中 | `CREATE INDEX`            | ALL | 建立索引   | 效能影響       | 是    | 建議    |
 | 🟡 中 | `ALTER INDEX REBUILD`     | MSSQL     | 重建索引   | IO壓力       | 是    | 建議    |
-| 🟡 中 | `RUNSTATS`                | DB2       | 更新統計   | 查詢計畫改變     | 是    | 建議    |
-| 🟡 中 | `REORG TABLE`             | DB2       | 重整資料   | 鎖表風險       | 是    | 建議    |
 | 🟡 中 | `ALTER TABLE ADD COLUMN WITH DEFUALT`   | Oracle       | 加欄位定義預設值   | 鎖表風險       | 是    | 建議    |
 | 🟡 中 | `CREATE TABLE`            | ALL       | 建立資料表   |  錯誤設定重建風險       | 是    | 建議    |
 | 🟡 中 | `REVOKE`                  | ALL       | 撤銷權限   | 權限失效       | 是    | 建議    |
-| 🟡 中 | `EXPORT`                  | ALL       | 匯出資料   | 效能影響       | 是    | 建議    |
 | 🟡 中 | `UPDATE` `INSERT`         | ALL       | 變更資料   | 變更資料       | 是    | 建議    |
+| 🟡 中 | `RUNSTATS`                | DB2       | 更新統計   | 查詢計畫改變     | 是    | 建議    |
+| 🟡 中 | `REORG TABLE`             | DB2       | 重整資料   | 鎖表風險       | 是    | 建議    |
+| 🟡 中 | `EXPORT`                  | ALL       | 匯出資料   | 效能影響       | 是    | 建議    |
 | 🟢 低 | `SELECT`                  | ALL  | 查詢資料   | 不變更資料      | 否    | 否     |
 | 🟢 低 | `GRANT`                   | ALL  | 授予權限   | 增加權限      | 否    | 否     |
 | 🟢 低 | `ALTER TABLE ADD COLUMN WITH DEFUALT`   | DB2      | 加欄位定義預設值   | 無鎖表風險       | 是    | 建議    |
@@ -28,6 +28,7 @@
 | 🟢 低 | `sp_who2`                 | MSSQL     | 查看連線   | 查詢         | 否    | 否     |
 
 ### Linux / AIX 常用指令風險分類
+
 | 風險等級 | 指令                      | 平台        | 用途說明           | 風險原因    |  需senior覆核 |
 | ---- | ----------------------- | --------- | -------------- | ------- | ---- | 
 | 🔴 高 | `rm -rf`                | Linux/AIX | 刪除檔案或目錄        | 不可逆刪除   |  是     |
@@ -54,7 +55,7 @@
 | 🟢 低 | `lsvg`                  | AIX       | 查看VG           | 查詢      |  否     |
 | 🟢 低 | `errpt`                 | AIX       | 查看錯誤日誌         | 查詢      |  否     |
 
-### Linux / AIX 常用指令風險分類
+### Linux / AIX 檔案複製/搬移風險分類
 
 ```
 `cp`  / `move`  / `scp` / `rsync`  {source}    {target} 
@@ -69,9 +70,6 @@
 | 🟢 低 | `cp` + target = 檔案 / 空目錄      | 備份         |
 
 重要目錄 (`/etc`, `/bin`, `/usr`) 
-
-
-
 
 ### Windows Server 作業風險分類
 
