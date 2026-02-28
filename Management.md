@@ -1,4 +1,30 @@
-## DBA / SYSOPS 作業指令風險分級 Guideline
+## DB / SYS OPS Command Risk Level
+
+### SQL 指令風險分類
+
+| 風險等級 | 指令                        | 資料庫       | 用途說明   | 風險原因       | 需變更單 | 需senior覆核 |
+| ---- | ------------------------- | --------- | ------ | ---------- | ---- | ----- |
+| 🔴 高 | `DROP DATABASE`           | ALL | 刪除資料庫  | 不可逆        | 是    | 是     |
+| 🔴 高 | `DROP TABLE`              | ALL | 刪除資料表  | 資料遺失       | 是    | 是     |
+| 🔴 高 | `TRUNCATE TABLE`          | MSSQL     | 清空資料   | 無法Rollback | 是    | 是     |
+| 🔴 高 | `DELETE` 無WHERE           | ALL | 刪除資料   | 大量資料遺失     | 是    | 是     |
+| 🔴 高 | `RESTORE DATABASE`        | ALL | 還原資料庫  | 覆蓋現有資料     | 是    | 是     |
+| 🔴 高 | `db2stop force`           | DB2       | 強制停止DB | 中斷交易       | 是    | 是     |
+| 🔴 高 | `ALTER TABLE DROP COLUMN` | ALL | 移除欄位   | 結構破壞       | 是    | 是     |
+| 🔴 高 | `IMPORT`                  | ALL       | 匯入資料   | 覆蓋現有資料       | 是    | 建議    |
+| 🟡 中 | `CREATE INDEX`            | ALL | 建立索引   | 效能影響       | 是    | 建議    |
+| 🟡 中 | `ALTER INDEX REBUILD`     | MSSQL     | 重建索引   | IO壓力       | 是    | 建議    |
+| 🟡 中 | `RUNSTATS`                | DB2       | 更新統計   | 查詢計畫改變     | 是    | 建議    |
+| 🟡 中 | `REORG TABLE`             | DB2       | 重整資料   | 鎖表風險       | 是    | 建議    |
+| 🟡 中 | `ALTER TABLE ADD COLUMN WITH DEFUALT`   | Oracle       | 加欄位定義預設值   | 鎖表風險       | 是    | 建議    |
+| 🟡 中 | `CREATE TABLE`            | ALL       | 建立資料表   |  錯誤設定重建風險       | 是    | 建議    |
+| 🟡 中 | `REVOKE`                  | ALL       | 撤銷權限   | 權限失效       | 是    | 建議    |
+| 🟡 中 | `EXPORT`                  | ALL       | 匯出資料   | 效能影響       | 是    | 建議    |
+| 🟢 低 | `SELECT`                  | ALL  | 查詢資料   | 不變更資料      | 否    | 否     |
+| 🟢 低 | `GRANT`                   | ALL  | 授予權限   | 增加權限      | 否    | 否     |
+| 🟢 低 | `ALTER TABLE ADD COLUMN WITH DEFUALT`   | DB2      | 加欄位定義預設值   | 無鎖表風險       | 是    | 建議    |
+| 🟢 低 | `GET DB CFG`              | DB2       | 查看設定   | 查詢         | 否    | 否     |
+| 🟢 低 | `sp_who2`                 | MSSQL     | 查看連線   | 查詢         | 否    | 否     |
 
 ### Linux / AIX 常用指令風險分類
 | 風險等級 | 指令                      | 平台        | 用途說明           | 風險原因    |  需senior覆核 |
@@ -14,6 +40,8 @@
 | 🔴 高 | `systemctl stop`        | Linux     | 停止核心服務         | 服務中斷    |  是     |
 | 🟡 中 | `mount` / `umount`      | Linux/AIX | 掛載或卸載檔案系統      | 影響應用    | 建議    |
 | 🟡 中 | `systemctl restart`     | Linux     | 重啟服務           | 短暫中斷    |  建議    |
+| 🟡 中 | `lvcreate` / `vgcreate`  / `pvcreate` | Linux     | 建立LVM          |   錯誤設定重建風險     |  是     |
+| 🟡 中 | `lvextend` / `pvextend` | Linux     | 延伸LVM          |  錯誤設定重建風險     |  是     |
 | 🟡 中 | `chfs`                  | AIX       | 調整檔案系統大小     | 設定錯誤風險  | 建議    |
 | 🟡 中 | `crontab -e`            | Linux/AIX | 修改排程           | 影響批次作業  |  建議    |
 | 🟡 中 | `kill -9`               | Linux/AIX | 強制終止程序        | 資料不一致風險 |  建議    |
@@ -41,32 +69,6 @@
 
 重要目錄 (`/etc`, `/bin`, `/usr`) 
 
-
-### SQL 指令風險分類
-
-| 風險等級 | 指令                        | 資料庫       | 用途說明   | 風險原因       | 需變更單 | 需senior覆核 |
-| ---- | ------------------------- | --------- | ------ | ---------- | ---- | ----- |
-| 🔴 高 | `DROP DATABASE`           | ALL | 刪除資料庫  | 不可逆        | 是    | 是     |
-| 🔴 高 | `DROP TABLE`              | ALL | 刪除資料表  | 資料遺失       | 是    | 是     |
-| 🔴 高 | `TRUNCATE TABLE`          | MSSQL     | 清空資料   | 無法Rollback | 是    | 是     |
-| 🔴 高 | `DELETE` 無WHERE           | ALL | 刪除資料   | 大量資料遺失     | 是    | 是     |
-| 🔴 高 | `RESTORE DATABASE`        | ALL | 還原資料庫  | 覆蓋現有資料     | 是    | 是     |
-| 🔴 高 | `db2stop force`           | DB2       | 強制停止DB | 中斷交易       | 是    | 是     |
-| 🔴 高 | `ALTER TABLE DROP COLUMN` | ALL | 移除欄位   | 結構破壞       | 是    | 是     |
-| 🔴 高 | `IMPORT`                  | ALL       | 匯入資料   | 覆蓋現有資料       | 是    | 建議    |
-| 🟡 中 | `CREATE INDEX`            | ALL | 建立索引   | 效能影響       | 是    | 建議    |
-| 🟡 中 | `ALTER INDEX REBUILD`     | MSSQL     | 重建索引   | IO壓力       | 是    | 建議    |
-| 🟡 中 | `RUNSTATS`                | DB2       | 更新統計   | 查詢計畫改變     | 是    | 建議    |
-| 🟡 中 | `REORG TABLE`             | DB2       | 重整資料   | 鎖表風險       | 是    | 建議    |
-| 🟡 中 | `ALTER TABLE ADD COLUMN WITH DEFUALT`   | Oracle       | 加欄位定義預設值   | 鎖表風險       | 是    | 建議    |
-| 🟡 中 | `CREATE TABLE`            | ALL       | 建立資料表   | 建立錯誤需重建的風險       | 是    | 建議    |
-| 🟡 中 | `REVOKE`                  | ALL       | 撤銷權限   | 權限失效       | 是    | 建議    |
-| 🟡 中 | `EXPORT`                  | ALL       | 匯出資料   | 效能影響       | 是    | 建議    |
-| 🟢 低 | `SELECT`                  | ALL  | 查詢資料   | 不變更資料      | 否    | 否     |
-| 🟢 低 | `GRANT`                   | ALL  | 授予權限   | 增加權限      | 否    | 否     |
-| 🟢 低 | `ALTER TABLE ADD COLUMN WITH DEFUALT`   | DB2      | 加欄位定義預設值   | 無鎖表風險       | 是    | 建議    |
-| 🟢 低 | `GET DB CFG`              | DB2       | 查看設定   | 查詢         | 否    | 否     |
-| 🟢 低 | `sp_who2`                 | MSSQL     | 查看連線   | 查詢         | 否    | 否     |
 
 
 
